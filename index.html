@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>القرآن الكريم</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      line-height: 2;
+      background: #f7f7f7;
+      text-align: center;
+      padding: 20px;
+    }
+    button {
+      margin: 5px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background: #4CAF50;
+      color: white;
+    }
+    button:hover { background: #45a049; }
+    .content {
+      display: none; /* مهم - هذا يخفي كل المحتويات افتراضيًا */
+      margin: 20px auto;
+      padding: 15px;
+      width: 90%;
+      max-width: 900px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>القرآن الكريم</h1>
+  <h4>اللهم اجعل هذا العمل خالصًا لوجهك الكريم .. دعواتكم لي ( ليان )...</h4>
+
+  
+  <button data-target="kahf">سورة الكهف</button>
+  <button data-target="mulk">سورة الملك</button>
+  <button data-target="yaseen">سورة يس</button>
+  <button id="hideAll">إخفاء</button>
+
+  
+  <div id="kahf" class="content">
+    <h2>سورة الكهف</h2>
+    <p>...نص السورة هنا...</p>
+  </div>
+
+  <div id="mulk" class="content">
+    <h2>سورة الملك</h2>
+    <p>...نص السورة هنا...</p>
+  </div>
+
+  <div id="yaseen" class="content">
+    <h2>سورة يس</h2>
+    <p>...نص السورة هنا...</p>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+  
+      document.querySelectorAll('button[data-target]').forEach(btn => {
+        btn.addEventListener('click', function() {
+    
+          document.querySelectorAll('.content').forEach(c => c.style.display = 'none');
+
+          const id = this.dataset.target;
+          if (id) {
+            const el = document.getElementById(id);
+            if (el) el.style.display = 'block';
+          }
+        });
+      });
+
+
+      const hideBtn = document.getElementById('hideAll');
+      if (hideBtn) {
+        hideBtn.addEventListener('click', () => {
+          document.querySelectorAll('.content').forEach(c => c.style.display = 'none');
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
